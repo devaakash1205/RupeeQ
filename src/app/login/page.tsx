@@ -1,18 +1,33 @@
 'use client';
 
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
+import { Loader2 } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push('/verify-otp');
+    setIsLoading(true);
+    
+    // Simulate API call
+    setTimeout(() => {
+      setIsLoading(false);
+      toast({
+        title: 'OTP Sent!',
+        description: 'An OTP has been sent to your mobile number.',
+      });
+      router.push('/verify-otp');
+    }, 1500);
   };
 
   return (
@@ -51,8 +66,9 @@ export default function LoginPage() {
                     />
                 </div>
               </div>
-              <Button type="submit" className="w-full">
-                Send OTP
+              <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading && <Loader2 className="animate-spin" />}
+                {isLoading ? 'Please wait...' : 'Send OTP'}
               </Button>
             </form>
           </CardContent>

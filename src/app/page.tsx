@@ -10,14 +10,14 @@ export default function SplashScreen() {
   useEffect(() => {
     const timer = setTimeout(() => {
       router.push('/login');
-    }, 2000); // 2-second delay before redirecting
+    }, 2500); // Increased delay for animation
 
     return () => clearTimeout(timer);
   }, [router]);
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#6745bb] to-[#4ba37b] p-4">
-      <div className="text-center animate-pulse">
+      <div className="text-center animate-fade-in-scale">
         <Image
           src="https://rupeeq.com/public/web/images/global/icons/logo.png"
           alt="Rupeeq Logo"

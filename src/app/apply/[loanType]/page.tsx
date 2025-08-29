@@ -9,7 +9,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ArrowLeft, ArrowRight, Upload } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Loader2, Upload } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 const steps = [
   { id: 1, title: 'Personal Details' },
@@ -22,14 +23,24 @@ export default function ApplyLoanPage() {
   const router = useRouter();
   const params = useParams();
   const loanType = (params.loanType as string)?.replace(/-/g, ' ') || 'Loan';
+  const { toast } = useToast();
 
   const [currentStep, setCurrentStep] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleNext = () => {
     if (currentStep < steps.length) {
       setCurrentStep(currentStep + 1);
     } else {
-      router.push('/eligibility');
+        setIsLoading(true);
+        setTimeout(() => {
+            setIsLoading(false);
+            toast({
+                title: 'Application Submitted',
+                description: 'We have received your loan application.',
+            });
+            router.push('/eligibility');
+        }, 1500);
     }
   };
 
@@ -37,7 +48,7 @@ export default function ApplyLoanPage() {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1);
     } else {
-        router.back();
+        router.push('/dashboard');
     }
   };
   
@@ -97,11 +108,13 @@ export default function ApplyLoanPage() {
             )}
 
             <div className="flex justify-between items-center pt-4">
-              <Button type="button" variant="outline" onClick={handleBack}>
+              <Button type="button" variant="outline" onClick={handleBack} disabled={isLoading}>
                 <ArrowLeft className="mr-2 h-4 w-4" /> Back
               </Button>
-              <Button type="submit">
-                {currentStep === steps.length ? 'Submit' : 'Next'} <ArrowRight className="ml-2 h-4 w-4" />
+              <Button type="submit" disabled={isLoading}>
+                {isLoading ? <Loader2 className="animate-spin" /> : 
+                (currentStep === steps.length ? 'Submit' : 'Next')}
+                {isLoading ? 'Submitting...' : <ArrowRight className="ml-2 h-4 w-4" />}
               </Button>
             </div>
           </form>

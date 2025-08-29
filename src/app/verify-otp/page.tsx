@@ -1,19 +1,36 @@
 'use client';
 
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Loader2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function VerifyOtpPage() {
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
   const handleVerify = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push('/dashboard');
+    setIsLoading(true);
+    // Simulate API call
+    setTimeout(() => {
+        setIsLoading(false);
+        router.push('/dashboard');
+    }, 1500);
   };
+
+  const handleResendOtp = () => {
+    toast({
+        title: 'OTP Resent',
+        description: 'A new OTP has been sent to your mobile number.',
+    })
+  }
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#6745bb] to-[#4ba37b] p-4">
@@ -47,12 +64,13 @@ export default function VerifyOtpPage() {
                   title="Please enter a valid 6-digit OTP"
                 />
               </div>
-              <Button type="submit" className="w-full">
-                Verify & Continue
+              <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading && <Loader2 className="animate-spin" />}
+                {isLoading ? 'Verifying...' : 'Verify & Continue'}
               </Button>
               <div className="text-center text-sm">
                 <p className="text-muted-foreground">Didn't receive the code?</p>
-                <Button variant="link" className="text-primary p-0 h-auto">Resend OTP</Button>
+                <Button variant="link" className="text-primary p-0 h-auto" type="button" onClick={handleResendOtp}>Resend OTP</Button>
               </div>
             </form>
           </CardContent>

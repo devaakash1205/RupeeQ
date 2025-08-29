@@ -67,15 +67,16 @@ export default function VerifyOtpPage() {
                   maxLength={6}
                   pattern="\d{6}"
                   title="Please enter a valid 6-digit OTP"
+                  suppressHydrationWarning
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button type="submit" className="w-full" disabled={isLoading} suppressHydrationWarning>
                 {isLoading && <Loader2 className="animate-spin" />}
                 {isLoading ? 'Verifying...' : 'Verify & Continue'}
               </Button>
               <div className="text-center text-sm">
                 <p className="text-muted-foreground">Didn't receive the code?</p>
-                <Button variant="link" className="text-primary p-0 h-auto" type="button" onClick={handleResendOtp} disabled={isResending}>
+                <Button variant="link" className="text-primary p-0 h-auto" type="button" onClick={handleResendOtp} disabled={isResending} suppressHydrationWarning>
                     {isResending && <Loader2 className="animate-spin mr-2" />}
                     {isResending ? 'Resending...' : 'Resend OTP'}
                 </Button>

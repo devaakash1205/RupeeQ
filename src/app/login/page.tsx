@@ -69,12 +69,13 @@ export default function LoginPage() {
                     placeholder="9876543210" 
                     required 
                     className="rounded-l-none"
-                    pattern="[0-9]{10}"
+                    pattern="\d{10}"
                     title="Please enter a valid 10-digit mobile number"
+                    suppressHydrationWarning
                     />
                 </div>
               </div>
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button type="submit" className="w-full" disabled={isLoading} suppressHydrationWarning>
                 {isLoading && <Loader2 className="animate-spin" />}
                 {isLoading ? 'Please wait...' : 'Send OTP'}
               </Button>

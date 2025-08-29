@@ -66,10 +66,10 @@ export default function LoginPage() {
                     id="phone"
                     name="phone"
                     type="tel" 
-                    placeholder="98765 43210" 
+                    placeholder="9876543210" 
                     required 
                     className="rounded-l-none"
-                    pattern="\\d{10}"
+                    pattern="[0-9]{10}"
                     title="Please enter a valid 10-digit mobile number"
                     />
                 </div>

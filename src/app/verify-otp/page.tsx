@@ -65,7 +65,7 @@ export default function VerifyOtpPage() {
                   placeholder="Enter 6-digit OTP" 
                   required 
                   maxLength={6}
-                  pattern="\\d{6}"
+                  pattern="\d{6}"
                   title="Please enter a valid 6-digit OTP"
                 />
               </div>

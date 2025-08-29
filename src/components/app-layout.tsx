@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Bell } from 'lucide-react';
 import { BottomNav } from './bottom-nav';
 import { ContextualHelp } from './contextual-help';
+import { StoragePermissionBanner } from './storage-permission-banner';
 
 type AppLayoutProps = {
   children: ReactNode;
@@ -32,10 +33,11 @@ export function AppLayout({ children, title }: AppLayoutProps) {
           </div>
         </header>
         
-        <main className="flex-grow p-4 overflow-y-auto">
+        <main className="flex-grow p-4 overflow-y-auto relative">
           {children}
         </main>
-
+        
+        <StoragePermissionBanner />
         <BottomNav />
       </div>
     </div>

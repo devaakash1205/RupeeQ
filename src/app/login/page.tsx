@@ -9,19 +9,26 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { useLocalStorage } from '@/hooks/use-local-storage';
 
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const [, setPhone] = useLocalStorage('userPhone', '');
 
-  const handleLogin = (e: React.FormEvent) => {
+
+  const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
+    
+    const phoneInput = e.currentTarget.elements.namedItem('phone') as HTMLInputElement;
+    const phoneValue = `+91 ${phoneInput.value}`;
     
     // Simulate API call
     setTimeout(() => {
       setIsLoading(false);
+      setPhone(phoneValue); // Save phone to local storage
       toast({
         title: 'OTP Sent!',
         description: 'An OTP has been sent to your mobile number.',
@@ -56,12 +63,13 @@ export default function LoginPage() {
                     +91
                   </span>
                   <Input 
-                    id="phone" 
+                    id="phone"
+                    name="phone"
                     type="tel" 
                     placeholder="98765 43210" 
                     required 
                     className="rounded-l-none"
-                    pattern="\d{10}"
+                    pattern="\\d{10}"
                     title="Please enter a valid 10-digit mobile number"
                     />
                 </div>

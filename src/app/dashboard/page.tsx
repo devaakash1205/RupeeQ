@@ -9,7 +9,7 @@ const loanProducts = [
   {
     title: 'Personal Loan',
     icon: Landmark,
-    slug: 'personal-loan',
+    slug: '/apply/personal',
     description: 'Get instant funds for any personal need.',
     bg: 'bg-violet-100',
     iconColor: 'text-violet-600',
@@ -17,7 +17,7 @@ const loanProducts = [
   {
     title: 'Short-Term Loan',
     icon: LineChart,
-    slug: 'short-term-loan',
+    slug: '/apply/short-term-loan',
     description: 'Quick cash for your immediate requirements.',
     bg: 'bg-emerald-100',
     iconColor: 'text-emerald-600',
@@ -25,7 +25,7 @@ const loanProducts = [
   {
     title: 'Business Loan',
     icon: Briefcase,
-    slug: 'business-loan',
+    slug: '/apply/business-loan',
     description: 'Fuel your business growth with our loans.',
     bg: 'bg-sky-100',
     iconColor: 'text-sky-600',
@@ -33,7 +33,7 @@ const loanProducts = [
   {
     title: 'Credit Line',
     icon: CreditCard,
-    slug: 'credit-line',
+    slug: '/apply/credit-line',
     description: 'Flexible credit for your ongoing needs.',
     bg: 'bg-rose-100',
     iconColor: 'text-rose-600',
@@ -41,7 +41,7 @@ const loanProducts = [
   {
     title: 'Buy Now Pay Later',
     icon: ShoppingBag,
-    slug: 'bnpl',
+    slug: '/apply/bnpl',
     description: 'Shop now and pay for it in easy installments.',
     bg: 'bg-amber-100',
     iconColor: 'text-amber-600',
@@ -50,6 +50,15 @@ const loanProducts = [
 
 export default function DashboardPage() {
   const router = useRouter();
+
+  const handleApplyClick = (slug: string) => {
+    if (slug === '/apply/personal') {
+      router.push('/apply/personal');
+    } else {
+      router.push(`/apply/generic/${slug.split('/').pop()}`);
+    }
+  };
+
 
   return (
     <AppLayout title="Dashboard">
@@ -75,7 +84,7 @@ export default function DashboardPage() {
                     </CardHeader>
                     <CardContent>
                         <Button 
-                          onClick={() => router.push(`/apply/${product.slug}`)}
+                          onClick={() => handleApplyClick(product.slug)}
                           className="w-full"
                         >
                             Apply Now <ArrowRight className="ml-2" />

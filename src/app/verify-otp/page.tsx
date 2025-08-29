@@ -13,6 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 export default function VerifyOtpPage() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [isResending, setIsResending] = useState(false);
   const { toast } = useToast();
 
   const handleVerify = (e: React.FormEvent) => {
@@ -26,10 +27,14 @@ export default function VerifyOtpPage() {
   };
 
   const handleResendOtp = () => {
-    toast({
-        title: 'OTP Resent',
-        description: 'A new OTP has been sent to your mobile number.',
-    })
+    setIsResending(true);
+    setTimeout(() => {
+        setIsResending(false);
+        toast({
+            title: 'OTP Resent',
+            description: 'A new OTP has been sent to your mobile number.',
+        })
+    }, 1000);
   }
 
   return (
@@ -47,7 +52,7 @@ export default function VerifyOtpPage() {
         <Card className="shadow-2xl">
           <CardHeader>
             <CardTitle className="text-2xl">Enter Verification Code</CardTitle>
-            <CardDescription>We've sent an OTP to your mobile number.</CardDescription>
+            <CardDescription>We've sent an OTP to your mobile number. Any OTP will work for now.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleVerify} className="space-y-6">
@@ -60,7 +65,7 @@ export default function VerifyOtpPage() {
                   placeholder="Enter 6-digit OTP" 
                   required 
                   maxLength={6}
-                  pattern="\d{6}"
+                  pattern="\\d{6}"
                   title="Please enter a valid 6-digit OTP"
                 />
               </div>
@@ -70,7 +75,10 @@ export default function VerifyOtpPage() {
               </Button>
               <div className="text-center text-sm">
                 <p className="text-muted-foreground">Didn't receive the code?</p>
-                <Button variant="link" className="text-primary p-0 h-auto" type="button" onClick={handleResendOtp}>Resend OTP</Button>
+                <Button variant="link" className="text-primary p-0 h-auto" type="button" onClick={handleResendOtp} disabled={isResending}>
+                    {isResending && <Loader2 className="animate-spin mr-2" />}
+                    {isResending ? 'Resending...' : 'Resend OTP'}
+                </Button>
               </div>
             </form>
           </CardContent>
